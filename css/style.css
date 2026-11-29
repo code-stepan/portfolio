@@ -440,12 +440,14 @@ img { max-width: 100%; }
 
 /* ---------- Reveal animation ---------- */
 
-[data-reveal] {
+/* Reveal-анимация активна только когда JS успешно стартовал (html.js):
+   если скрипт упал, контент остаётся видимым */
+html.js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-[data-reveal].revealed {
+html.js [data-reveal].revealed {
   opacity: 1;
   transform: none;
 }

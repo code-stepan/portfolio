@@ -29,7 +29,6 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  applyScrollState();
 
   /* ---------- Active nav link ---------- */
 
@@ -73,6 +72,10 @@
   navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
   /* ---------- Reveal on scroll ---------- */
+
+  /* Скрытие [data-reveal] включается только если скрипт дошёл до этой точки
+     (см. html.js в CSS) — падение JS выше больше не оставит страницу пустой */
+  document.documentElement.classList.add('js');
 
   const revealObserver = new IntersectionObserver(
     (entries) => {
