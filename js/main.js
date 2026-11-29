@@ -11,13 +11,25 @@
   const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('back-to-top');
 
-  function onScroll() {
+  function applyScrollState() {
     const y = window.scrollY;
     navbar.classList.toggle('scrolled', y > 24);
     backToTop.classList.toggle('show', y > 600);
     highlightNav();
   }
+
+  /* rAF-throttled: at most once per frame, passive listener */
+  let scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      applyScrollState();
+      scrollTicking = false;
+    });
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
+  applyScrollState();
 
   /* ---------- Active nav link ---------- */
 
@@ -29,13 +41,16 @@
   function highlightNav() {
     const pos = window.scrollY + 120;
     let current = null;
-    sections.forEach((section) => {
+    for (const section of sections) {
       if (section.offsetTop <= pos) current = section.id;
-    });
+    }
+    if (current === lastActive) return;
+    lastActive = current;
     navLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     });
   }
+  let lastActive;
 
   /* ---------- Mobile burger ---------- */
 
